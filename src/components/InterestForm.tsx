@@ -35,6 +35,10 @@ export default function InterestForm({
   const [interests, setInterests] = useState<string[]>([]);
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
+  const nameId = `${formId}-name`;
+  const emailId = `${formId}-email`;
+  const organizationId = `${formId}-organization`;
+
   useEffect(() => {
     emailjs.init("6_5SKm0FMIMHssYmY");
   }, []);
@@ -80,7 +84,7 @@ export default function InterestForm({
         <p className="text-lg font-semibold" style={{ color: "#4D7084" }}>
           Thank you!
         </p>
-        <p className="text-gray-500 text-sm mt-1">{successMessage}</p>
+        <p className="text-gray-600 text-sm mt-1">{successMessage}</p>
       </div>
     );
   }
@@ -90,51 +94,57 @@ export default function InterestForm({
       <input type="hidden" name="form_id" value={formId} />
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="text-xs tracking-widest text-gray-400 block mb-1">NAME *</label>
+          <label htmlFor={nameId} className="form-label">NAME *</label>
           <input
+            id={nameId}
             name="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
             required
+            autoComplete="name"
             placeholder="Your name"
-            className="w-full border-b border-gray-300 bg-transparent py-2 text-[#4D7084] focus:outline-none focus:border-[#4D7084]"
+            className="form-field"
           />
         </div>
         <div>
-          <label className="text-xs tracking-widest text-gray-400 block mb-1">EMAIL *</label>
+          <label htmlFor={emailId} className="form-label">EMAIL *</label>
           <input
+            id={emailId}
             name="email"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
+            autoComplete="email"
             placeholder="you@company.com"
-            className="w-full border-b border-gray-300 bg-transparent py-2 text-[#4D7084] focus:outline-none focus:border-[#4D7084]"
+            className="form-field"
           />
         </div>
       </div>
 
       {showOrganization && (
         <div>
-          <label className="text-xs tracking-widest text-gray-400 block mb-1">ORGANIZATION (OPTIONAL)</label>
+          <label htmlFor={organizationId} className="form-label">ORGANIZATION (OPTIONAL)</label>
           <input
+            id={organizationId}
             name="organization"
             value={organization}
             onChange={(e) => setOrganization(e.target.value)}
+            autoComplete="organization"
             placeholder="Company or organization"
-            className="w-full border-b border-gray-300 bg-transparent py-2 text-[#4D7084] focus:outline-none focus:border-[#4D7084]"
+            className="form-field"
           />
         </div>
       )}
 
       {showInterests && (
         <fieldset>
-          <legend className="text-xs tracking-widest text-gray-400 mb-3">
+          <legend className="form-label mb-3">
             I&apos;M INTERESTED IN (CHECK ALL THAT APPLY · OPTIONAL)
           </legend>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
             {INTEREST_OPTIONS.map((option) => (
-              <label key={option} className="flex items-center gap-2.5 text-sm text-gray-600 cursor-pointer">
+              <label key={option} className="flex items-center gap-2.5 text-sm text-gray-700 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={interests.includes(option)}
@@ -151,12 +161,12 @@ export default function InterestForm({
       <button
         type="submit"
         disabled={status === "sending"}
-        className="w-full sm:w-auto bg-[#E1A101] text-white px-8 py-3 rounded-full font-semibold transition-all duration-200 hover:brightness-110 disabled:opacity-50"
+        className="gold-button w-full sm:w-auto px-8 py-3 rounded-full font-semibold transition-all duration-200 hover:brightness-110 disabled:opacity-50"
       >
         {status === "sending" ? "Sending..." : submitLabel}
       </button>
       {status === "error" && (
-        <p className="text-red-500 text-sm">
+        <p className="text-red-600 text-sm">
           Something went wrong. Please email us at{" "}
           <a href="mailto:contact@bhutanthailandchamber.org" className="underline">
             contact@bhutanthailandchamber.org

@@ -38,8 +38,8 @@ export default function Summary() {
           {SUMMARY.map((group) => (
             <div key={group.heading}>
               <h3
-                className="text-xs font-semibold uppercase tracking-widest mb-4 pb-3 border-b-2"
-                style={{ color: "#E1A101", borderColor: "#E1A101" }}
+                className="gold-label text-xs font-semibold uppercase tracking-widest mb-4 pb-3 border-b-2"
+                style={{ borderColor: "#E1A101" }}
               >
                 {group.heading}
               </h3>
@@ -72,8 +72,7 @@ export default function Summary() {
         <div className="mt-14 flex flex-col sm:flex-row items-center justify-center gap-4">
           <a
             href="/join"
-            className="inline-flex items-center px-8 py-4 rounded-full text-base font-semibold text-white shadow-lg transition-all duration-200 hover:brightness-110 hover:-translate-y-0.5"
-            style={{ backgroundColor: "#E1A101" }}
+            className="gold-button inline-flex items-center px-8 py-4 rounded-full text-base font-semibold shadow-lg transition-all duration-200 hover:brightness-110 hover:-translate-y-0.5"
           >
             Get Invited to Our Next Event
           </a>

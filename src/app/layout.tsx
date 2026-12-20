@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
+import Providers from "@/components/Providers";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -63,7 +64,19 @@ export default function RootLayout({
         className="min-h-full antialiased"
         style={{ fontFamily: "var(--font-plus-jakarta), 'Plus Jakarta Sans', sans-serif" }}
       >
-        {children}
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
+        <noscript>
+          <style>{`
+            [style*="opacity: 0"],
+            [style*="opacity:0"] {
+              opacity: 1 !important;
+              transform: none !important;
+            }
+          `}</style>
+        </noscript>
+        <Providers>{children}</Providers>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-YLJG8NR977"
           strategy="afterInteractive"

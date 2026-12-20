@@ -17,7 +17,7 @@ export default function FoundingBoard() {
         >
           <div className="inline-flex items-center gap-2 mb-4">
             <span className="w-6 h-0.5" style={{ backgroundColor: "#E1A101" }} />
-            <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: "#E1A101" }}>
+            <span className="gold-label text-xs font-semibold uppercase tracking-widest">
               The Founding Circle
             </span>
             <span className="w-6 h-0.5" style={{ backgroundColor: "#E1A101" }} />
@@ -25,7 +25,7 @@ export default function FoundingBoard() {
           <h2 className="text-4xl lg:text-5xl font-extrabold leading-tight mb-6" style={{ color: "#4D7084" }}>
             Founding Board
           </h2>
-          <p className="text-gray-500 text-lg leading-relaxed">
+          <p className="text-gray-600 text-lg leading-relaxed">
             Governed by a founding board of five: three Bhutanese and two Thai business leaders.
             Names announced when membership opens.
           </p>

@@ -39,7 +39,7 @@ export default function About() {
           >
             <div className="inline-flex items-center gap-2 mb-4">
               <span className="w-6 h-0.5" style={{ backgroundColor: "#E1A101" }} />
-              <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: "#E1A101" }}>
+              <span className="gold-label text-xs font-semibold uppercase tracking-widest">
                 Who We Are
               </span>
             </div>
@@ -49,16 +49,16 @@ export default function About() {
             >
               About BHTCC
             </h2>
-            <p className="text-gray-500 text-lg leading-relaxed mb-3">
+            <p className="text-gray-600 text-lg leading-relaxed mb-3">
               We are a bridge connecting founders, operators, investors, and artists between Bhutan and Thailand.
             </p>
-            <p className="text-gray-500 text-lg leading-relaxed mb-3">
+            <p className="text-gray-600 text-lg leading-relaxed mb-3">
               Everything we do is built to make the corridor between our two kingdoms more connected and more rewarding for our community.
             </p>
-            <p className="text-gray-500 text-lg leading-relaxed mb-8">
+            <p className="text-gray-600 text-lg leading-relaxed mb-8">
               BHTCC is an independent, private member association currently in formation. We are not a government body.
             </p>
-            <p className="text-sm font-semibold tracking-widest" style={{ color: "#E1A101" }}>
+            <p className="gold-label text-sm font-semibold tracking-widest">
               Bangkok &amp; Thimphu · Two Buddhist Kingdoms
             </p>
           </motion.div>
@@ -75,8 +75,7 @@ export default function About() {
                 <div key={feature.number} className="py-6 first:pt-0 last:pb-0">
                   <div className="flex items-start gap-5">
                     <span
-                      className="text-sm font-bold tabular-nums mt-0.5 flex-shrink-0"
-                      style={{ color: "#E1A101" }}
+                      className="gold-label text-sm font-bold tabular-nums mt-0.5 flex-shrink-0"
                     >
                       {feature.number}
                     </span>
@@ -87,7 +86,7 @@ export default function About() {
                       >
                         {feature.title}
                       </h3>
-                      <p className="text-gray-500 text-sm leading-relaxed">
+                      <p className="text-gray-600 text-sm leading-relaxed">
                         {feature.description}
                       </p>
                     </div>

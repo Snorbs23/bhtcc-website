@@ -16,6 +16,8 @@ const slides = [
 
 export default function Hero() {
   const [current, setCurrent] = useState(0);
+  const [reduceMotion, setReduceMotion] = useState(false);
+  const [paused, setPaused] = useState(false);
 
   const next = useCallback(() => {
     setCurrent((c) => (c + 1) % slides.length);
@@ -26,14 +28,31 @@ export default function Hero() {
   };
 
   useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduceMotion(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (reduceMotion || paused) return;
     const timer = setInterval(next, 4000);
     return () => clearInterval(timer);
-  }, [next]);
+  }, [next, reduceMotion, paused]);
 
   return (
     <section
       className="relative flex items-center justify-center overflow-hidden"
       style={{ height: "82svh", minHeight: "520px" }}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+          setPaused(false);
+        }
+      }}
     >
       {/* Slides, crossfade via opacity */}
       {slides.map((slide, i) => (
@@ -43,7 +62,7 @@ export default function Hero() {
           style={{
             backgroundImage: `url(${slide.url})`,
             opacity: i === current ? 1 : 0,
-            transition: "opacity 1.2s ease-in-out",
+            transition: reduceMotion ? "none" : "opacity 1.2s ease-in-out",
           }}
           aria-hidden={i !== current}
         />
@@ -80,7 +99,7 @@ export default function Hero() {
           <div className="flex items-center justify-center">
             <a
               href="/join"
-              className="inline-flex items-center px-8 py-4 rounded-full text-base font-semibold text-white bg-[#E1A101] shadow-lg transition-all duration-200 hover:brightness-110 hover:-translate-y-0.5"
+              className="gold-button inline-flex items-center px-8 py-4 rounded-full text-base font-semibold shadow-lg transition-all duration-200 hover:brightness-110 hover:-translate-y-0.5"
             >
               Get Invited to Our Next Event
             </a>
@@ -91,7 +110,7 @@ export default function Hero() {
       {/* Left arrow, hidden on mobile (overlaps headline, converts nobody) */}
       <button
         onClick={prev}
-        className="absolute left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full hidden sm:flex items-center justify-center text-white transition-all duration-200 hover:scale-105 focus:outline-none"
+        className="hero-control absolute left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full hidden sm:flex items-center justify-center text-white transition-all duration-200 hover:scale-105"
         style={{ background: "rgba(255,255,255,0.15)", backdropFilter: "blur(6px)" }}
         aria-label="Previous slide"
       >
@@ -103,7 +122,7 @@ export default function Hero() {
       {/* Right arrow, hidden on mobile */}
       <button
         onClick={next}
-        className="absolute right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full hidden sm:flex items-center justify-center text-white transition-all duration-200 hover:scale-105 focus:outline-none"
+        className="hero-control absolute right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full hidden sm:flex items-center justify-center text-white transition-all duration-200 hover:scale-105"
         style={{ background: "rgba(255,255,255,0.15)", backdropFilter: "blur(6px)" }}
         aria-label="Next slide"
       >
@@ -118,7 +137,7 @@ export default function Hero() {
           <button
             key={i}
             onClick={() => setCurrent(i)}
-            className="h-0.5 rounded-full transition-all duration-500 focus:outline-none"
+            className="hero-control h-0.5 rounded-full transition-all duration-500"
             style={{
               width: i === current ? "2rem" : "0.75rem",
               backgroundColor: i === current ? "white" : "rgba(255,255,255,0.4)",

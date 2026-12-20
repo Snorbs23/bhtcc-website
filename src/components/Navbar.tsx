@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 const navLinks = [
@@ -12,8 +12,26 @@ const navLinks = [
   { label: "Contact", href: "/contact" },
 ];
 
+const MOBILE_MENU_ID = "mobile-nav";
+
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
 
   return (
     <nav
@@ -54,9 +72,13 @@ export default function Navbar() {
 
           {/* Hamburger */}
           <button
-            className="md:hidden flex flex-col justify-center items-center w-8 h-8 gap-1.5 focus:outline-none"
+            ref={menuButtonRef}
+            type="button"
+            className="md:hidden flex flex-col justify-center items-center w-8 h-8 gap-1.5"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
+            aria-expanded={menuOpen}
+            aria-controls={MOBILE_MENU_ID}
           >
             <span className={`block w-5 h-px bg-[#4D7084] transition-all duration-300 ${menuOpen ? "rotate-45 translate-y-[7px]" : ""}`} />
             <span className={`block w-5 h-px bg-[#4D7084] transition-all duration-300 ${menuOpen ? "opacity-0" : ""}`} />
@@ -67,10 +89,13 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       <div
+        id={MOBILE_MENU_ID}
         className={`md:hidden overflow-hidden transition-all duration-300 bg-white ${
-          menuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+          menuOpen ? "max-h-96 opacity-100 visible" : "max-h-0 opacity-0 invisible"
         }`}
         style={{ borderTop: menuOpen ? "1px solid rgba(0,0,0,0.04)" : "none" }}
+        inert={!menuOpen}
+        aria-hidden={!menuOpen}
       >
         <div className="px-4 pb-5 pt-3 flex flex-col gap-3">
           {navLinks.map((link) => (

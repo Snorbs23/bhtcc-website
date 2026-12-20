@@ -24,7 +24,7 @@ export default function FoundingMembers() {
         >
           <div className="inline-flex items-center gap-2 mb-4">
             <span className="w-6 h-0.5" style={{ backgroundColor: "#E1A101" }} />
-            <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: "#E1A101" }}>
+            <span className="gold-label text-xs font-semibold uppercase tracking-widest">
               The Founding Circle
             </span>
             <span className="w-6 h-0.5" style={{ backgroundColor: "#E1A101" }} />
@@ -65,10 +65,10 @@ export default function FoundingMembers() {
               <h3 className="text-sm font-bold" style={{ color: "#4D7084" }}>
                 {member.name}
               </h3>
-              <p className="text-xs font-semibold mt-0.5" style={{ color: "#E1A101" }}>
+              <p className="gold-label text-xs font-semibold mt-0.5">
                 {member.role}
               </p>
-              <p className="text-xs text-gray-400 mt-0.5">{member.organization}</p>
+              <p className="text-xs text-gray-600 mt-0.5">{member.organization}</p>
             </motion.div>
           ))}
         </div>

@@ -14,13 +14,13 @@ export default function MembershipPage() {
   return (
     <>
       <Navbar />
-      <main style={{ backgroundColor: "#EEDFC0" }}>
+      <main id="main-content" tabIndex={-1} style={{ backgroundColor: "#EEDFC0" }}>
         {/* Page header */}
         <div className="pt-16 text-center bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="inline-flex items-center gap-2 mb-4">
               <span className="w-6 h-px" style={{ backgroundColor: "#E1A101" }} />
-              <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: "#E1A101" }}>
+              <span className="gold-label text-xs font-semibold uppercase tracking-widest">
                 First Cohort · By Application
               </span>
               <span className="w-6 h-px" style={{ backgroundColor: "#E1A101" }} />
@@ -31,7 +31,7 @@ export default function MembershipPage() {
             >
               The Founding Circle
             </h1>
-            <p className="mt-5 text-gray-500 text-lg max-w-2xl mx-auto">
+            <p className="mt-5 text-gray-600 text-lg max-w-2xl mx-auto">
               We are assembling a first cohort of founders, operators, investors, and artists who
               will shape this community from day one. Registering interest is free and comes with
               no obligation. Founding members get first access to events, introductions, and the
@@ -56,7 +56,7 @@ export default function MembershipPage() {
             <h2 className="text-2xl font-extrabold mb-2" style={{ color: "#4D7084" }}>
               Register Founding Member Interest
             </h2>
-            <p className="text-gray-500 text-sm mb-8">
+            <p className="text-gray-600 text-sm mb-8">
               Tell us who you are and what draws you to the corridor. We&apos;ll reach out as the
               founding circle takes shape.
             </p>
@@ -76,7 +76,7 @@ export default function MembershipPage() {
             >
               Talk to the founding team
             </CalendlyLink>
-            <p className="text-gray-500 text-xs mt-1.5">
+            <p className="text-gray-600 text-xs mt-1.5">
               30 minutes, for serious membership and partnership conversations.
             </p>
           </div>
