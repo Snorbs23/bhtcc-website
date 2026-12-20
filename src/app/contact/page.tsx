@@ -13,7 +13,7 @@ export default function ContactPage() {
   return (
     <>
       <Navbar />
-      <main style={{ backgroundColor: "#EEDFC0" }}>
+      <main id="main-content" tabIndex={-1} style={{ backgroundColor: "#EEDFC0" }}>
         <Contact />
       </main>
       <Footer />

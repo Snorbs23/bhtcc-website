@@ -41,7 +41,7 @@ export default function Footer() {
             <Link href="/" className="inline-block">
               <Image src="/BHTCClong.png" alt="BHTCC" width={240} height={80} className="object-contain block" style={{ height: '80px', width: 'auto', filter: 'brightness(0) invert(1)', opacity: 0.9 }} />
             </Link>
-            <p className="mt-3 text-xs leading-relaxed" style={{ color: "rgba(255,255,255,0.5)" }}>
+            <p className="mt-3 text-xs leading-relaxed text-white">
               Connecting commerce and culture between Bhutan and Thailand.
             </p>
             {/* Social icons */}
@@ -53,8 +53,8 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 hover:scale-110"
-                  style={{ background: "rgba(255,255,255,0.12)", color: "rgba(255,255,255,0.75)" }}
+                  className="w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 hover:scale-110 text-white"
+                  style={{ background: "rgba(255,255,255,0.12)" }}
                 >
                   {s.icon}
                 </a>
@@ -64,7 +64,7 @@ export default function Footer() {
 
           {/* Center, Copyright */}
           <div className="text-center md:pt-1">
-            <p className="text-xs" style={{ color: "rgba(255,255,255,0.5)" }}>
+            <p className="text-xs text-white">
               © 2026 Bhutan-Thailand Chamber of Commerce.
               <br />
               All rights reserved.
@@ -83,8 +83,7 @@ export default function Footer() {
               <a
                 key={link.label}
                 href={link.href}
-                className="text-sm font-medium transition-colors duration-200 hover:text-white"
-                style={{ color: "rgba(255,255,255,0.7)" }}
+                className="text-sm font-medium text-white transition-colors duration-200 hover:text-white"
               >
                 {link.label}
               </a>
@@ -97,7 +96,7 @@ export default function Footer() {
           className="mt-10 pt-6 border-t text-center"
           style={{ borderColor: "rgba(255,255,255,0.1)" }}
         >
-          <p className="text-xs" style={{ color: "rgba(255,255,255,0.35)" }}>
+          <p className="text-xs text-white">
             The Bhutan-Thailand Chamber of Commerce is an association in formation. All membership applications will be subject to Board approval.
           </p>
         </div>

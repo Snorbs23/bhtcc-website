@@ -54,7 +54,7 @@ export default function WhyJoin() {
         >
           <div className="inline-flex items-center gap-2 mb-4">
             <span className="w-6 h-0.5" style={{ backgroundColor: "#E1A101" }} />
-            <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: "#E1A101" }}>
+            <span className="gold-label text-xs font-semibold uppercase tracking-widest">
               A Curated Community
             </span>
             <span className="w-6 h-0.5" style={{ backgroundColor: "#E1A101" }} />
@@ -65,7 +65,7 @@ export default function WhyJoin() {
           >
             Why Join BHTCC
           </h2>
-          <p className="mt-4 text-gray-500 text-lg max-w-xl mx-auto">
+          <p className="mt-4 text-gray-600 text-lg max-w-xl mx-auto">
             A curated cross-border community of founders, operators, and artists from two Buddhist kingdoms.
           </p>
         </motion.div>
@@ -81,13 +81,13 @@ export default function WhyJoin() {
               className="pt-6 border-t-2"
               style={{ borderColor: "#E1A101" }}
             >
-              <div className="text-sm font-bold mb-2" style={{ color: "#E1A101" }}>
+              <div className="gold-label text-sm font-bold mb-2">
                 {reason.number}
               </div>
               <h3 className="text-lg font-bold mb-2" style={{ color: "#4D7084" }}>
                 {reason.title}
               </h3>
-              <p className="text-gray-500 text-sm leading-relaxed">{reason.description}</p>
+              <p className="text-gray-600 text-sm leading-relaxed">{reason.description}</p>
             </motion.div>
           ))}
         </div>

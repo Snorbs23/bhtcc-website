@@ -23,10 +23,7 @@ export default function Marquee() {
       className="overflow-hidden py-4 bg-white"
       aria-hidden="true"
     >
-      <div
-        className="flex whitespace-nowrap"
-        style={{ animation: "marquee 30s linear infinite" }}
-      >
+      <div className="marquee-track flex whitespace-nowrap">
         {repeatedItems.map((item, index) => (
           <span
             key={index}

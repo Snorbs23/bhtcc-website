@@ -55,22 +55,22 @@ export default function Contact() {
         }}
       >
         <div>
-          <p className="text-[#E1A101] text-xs tracking-widest font-semibold mb-2 flex items-center gap-2">
+          <p className="gold-label text-xs tracking-widest font-semibold mb-2 flex items-center gap-2">
             <span className="inline-block w-6 h-px bg-[#E1A101]"></span> CONTACT US
           </p>
           <h2 className="text-4xl font-black text-[#4D7084] mb-4">Get in Touch</h2>
-          <p className="text-gray-500 mb-10">Whether you are looking to join, partner, or simply learn more, we would love to hear from you.</p>
+          <p className="text-gray-600 mb-10">Whether you are looking to join, partner, or simply learn more, we would love to hear from you.</p>
           <div className="space-y-6">
             <a href="mailto:contact@bhutanthailandchamber.org" className="flex justify-between items-center border-b border-gray-200 pb-4 group">
               <div>
-                <p className="text-[#E1A101] text-xs tracking-widest mb-1">EMAIL</p>
+                <p className="gold-label text-xs tracking-widest mb-1">EMAIL</p>
                 <p className="text-[#4D7084] text-sm">contact@bhutanthailandchamber.org</p>
               </div>
               <span className="text-[#E1A101] group-hover:translate-x-1 transition-transform">→</span>
             </a>
             <CalendlyLink className="flex justify-between items-center border-b border-gray-200 pb-4 group">
               <div>
-                <p className="text-[#E1A101] text-xs tracking-widest mb-1">TALK TO THE FOUNDING TEAM</p>
+                <p className="gold-label text-xs tracking-widest mb-1">TALK TO THE FOUNDING TEAM</p>
                 <p className="text-[#4D7084] text-sm">30 minutes, for serious membership and partnership conversations.</p>
               </div>
               <span className="text-[#E1A101] group-hover:translate-x-1 transition-transform">→</span>
@@ -80,16 +80,16 @@ export default function Contact() {
         <form onSubmit={handleSubmit} className="space-y-6">
           <input type="hidden" name="form_id" value="contact-form" />
           <div>
-            <label className="text-xs tracking-widest text-gray-400 block mb-1">NAME *</label>
-            <input name="name" value={formData.name} onChange={handleChange} required placeholder="Your name" className="w-full border-b border-gray-300 bg-transparent py-2 text-[#4D7084] focus:outline-none focus:border-[#4D7084]" />
+            <label htmlFor="contact-name" className="form-label">NAME *</label>
+            <input id="contact-name" name="name" value={formData.name} onChange={handleChange} required autoComplete="name" placeholder="Your name" className="form-field" />
           </div>
           <div>
-            <label className="text-xs tracking-widest text-gray-400 block mb-1">EMAIL *</label>
-            <input name="email" type="email" value={formData.email} onChange={handleChange} required placeholder="you@company.com" className="w-full border-b border-gray-300 bg-transparent py-2 text-[#4D7084] focus:outline-none focus:border-[#4D7084]" />
+            <label htmlFor="contact-email" className="form-label">EMAIL *</label>
+            <input id="contact-email" name="email" type="email" value={formData.email} onChange={handleChange} required autoComplete="email" placeholder="you@company.com" className="form-field" />
           </div>
           <div>
-            <label className="text-xs tracking-widest text-gray-400 block mb-1">AREA OF INTEREST (OPTIONAL)</label>
-            <select name="interest" value={formData.interest} onChange={handleChange} className="w-full border-b border-gray-300 bg-transparent py-2 text-[#4D7084] focus:outline-none focus:border-[#4D7084]">
+            <label htmlFor="contact-interest" className="form-label">AREA OF INTEREST (OPTIONAL)</label>
+            <select id="contact-interest" name="interest" value={formData.interest} onChange={handleChange} className="form-field">
               <option value="">Select an option</option>
               <option>Networking Events</option>
               <option>Trade Partnership</option>
@@ -99,14 +99,14 @@ export default function Contact() {
             </select>
           </div>
           <div>
-            <label className="text-xs tracking-widest text-gray-400 block mb-1">MESSAGE (OPTIONAL)</label>
-            <textarea name="message" value={formData.message} onChange={handleChange} rows={3} placeholder="Tell us how we can help..." className="w-full border-b border-gray-300 bg-transparent py-2 text-[#4D7084] focus:outline-none focus:border-[#4D7084] resize-none" />
+            <label htmlFor="contact-message" className="form-label">MESSAGE (OPTIONAL)</label>
+            <textarea id="contact-message" name="message" value={formData.message} onChange={handleChange} rows={3} placeholder="Tell us how we can help..." className="form-field resize-none" />
           </div>
           <button type="submit" disabled={status === "sending"} className="bg-[#4D7084] text-white px-8 py-3 rounded-full font-semibold hover:bg-[#B84E32] transition-colors duration-200 disabled:opacity-50">
             {status === "sending" ? "Sending..." : "Send Message"}
           </button>
-          {status === "success" && <p className="text-green-600 text-sm">Thank you! We will be in touch within 2 business days.</p>}
-          {status === "error" && <p className="text-red-500 text-sm">Something went wrong. Please email us at <a href="mailto:contact@bhutanthailandchamber.org" className="underline">contact@bhutanthailandchamber.org</a></p>}
+          {status === "success" && <p className="text-green-700 text-sm">Thank you! We will be in touch within 2 business days.</p>}
+          {status === "error" && <p className="text-red-600 text-sm">Something went wrong. Please email us at <a href="mailto:contact@bhutanthailandchamber.org" className="underline">contact@bhutanthailandchamber.org</a></p>}
         </form>
       </div>
     </section>

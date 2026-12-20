@@ -33,7 +33,7 @@ export default function Events() {
         >
           <div className="inline-flex items-center gap-2 mb-4">
             <span className="w-6 h-0.5" style={{ backgroundColor: "#E1A101" }} />
-            <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: "#E1A101" }}>
+            <span className="gold-label text-xs font-semibold uppercase tracking-widest">
               What We Deliver
             </span>
             <span className="w-6 h-0.5" style={{ backgroundColor: "#E1A101" }} />
@@ -41,7 +41,7 @@ export default function Events() {
           <h2 className="text-4xl lg:text-5xl font-extrabold leading-tight" style={{ color: "#4D7084" }}>
             Networking Events
           </h2>
-          <p className="mt-4 text-gray-500 text-lg max-w-xl mx-auto">
+          <p className="mt-4 text-gray-600 text-lg max-w-xl mx-auto">
             Curated gatherings in Bangkok and Thimphu, where the Bhutan-Thailand community actually meets.
           </p>
         </motion.div>
@@ -59,7 +59,7 @@ export default function Events() {
               className="rounded-3xl p-6 md:p-10 text-center"
               style={{ backgroundColor: "#EEDFC0" }}
             >
-              <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: "#E1A101" }}>
+              <p className="gold-label text-xs font-semibold uppercase tracking-widest mb-3">
                 Our First Gathering · {event.date} · {event.location}
               </p>
               <h3 className="text-2xl font-extrabold mb-3" style={{ color: "#4D7084" }}>
@@ -81,15 +81,14 @@ export default function Events() {
                   />
                 ))}
               </div>
-              <p className="text-xs text-gray-500 mb-7">From our 2026 gatherings in Bangkok</p>
+              <p className="text-xs text-gray-600 mb-7">From our 2026 gatherings in Bangkok</p>
 
               <p className="text-sm font-semibold mb-5" style={{ color: "#4D7084" }}>
                 The next gathering is announced to the list first.
               </p>
               <a
                 href="/join"
-                className="inline-flex items-center px-7 py-3 rounded-full text-sm font-semibold text-white shadow transition-all duration-200 hover:brightness-110 hover:-translate-y-0.5"
-                style={{ backgroundColor: "#E1A101" }}
+                className="gold-button inline-flex items-center px-7 py-3 rounded-full text-sm font-semibold shadow transition-all duration-200 hover:brightness-110 hover:-translate-y-0.5"
               >
                 Get Invited to the Next One
               </a>
